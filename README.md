@@ -1,58 +1,117 @@
 # IELTS Qadam — Telegram Bot
 
-A Telegram bot for learning English vocabulary and practising IELTS Speaking and Writing. It is designed for Uzbek-speaking learners, with Russian translations as well.
+An interactive Telegram bot designed to help English learners improve their vocabulary and prepare for the IELTS exam.
+
+The bot contains 3,000 vocabulary entries from the Cambridge IELTS 10–21 Academic Reading vocabulary list.
 
 ## Features
 
-- 40 useful English words in four categories: education, environment, society and technology.
-- IPA pronunciation, Uzbek and Russian translations, definitions, two example sentences and YouGlish links.
-- Interactive 10-question vocabulary quizzes with instant feedback and a final score.
-- IELTS Speaking practice prompts and Writing Task 2 practice topics.
-- Vocabulary search and inline Telegram menus.
+- 📚 3,000 English vocabulary entries with Uzbek translations.
+- 📊 Three vocabulary tiers, organised by frequency.
+- 🗂️ 120 vocabulary groups with 25 words each.
+- 🧠 Interactive meaning-based vocabulary quizzes.
+- ✅ Instant feedback and automatic test results.
+- 🔎 English and Uzbek vocabulary search.
+- 🔊 Pronunciation links.
+- 📝 Grammatical word forms and frequency information.
+- 🗣️ IELTS Speaking practice questions.
+- ✍️ IELTS Writing Task 2 practice topics.
+- 🤖 Optional AI-powered vocabulary explanations.
 
-## Technologies
+## Vocabulary Structure
 
-- JavaScript (ES modules)
-- Telegram Bot API and webhooks
-- Cloudflare Workers (serverless runtime)
+| Tier | Vocabulary ranks | Groups |
+|---|---|---:|
+| Tier 1 | 1–1000 | 40 |
+| Tier 2 | 1001–2000 | 40 |
+| Tier 3 | 2001–3000 | 40 |
+| **Total** | **3000 words** | **120** |
 
-## How it works
+Each group contains 25 vocabulary entries. Quizzes focus on understanding word meanings rather than spelling.
 
-Telegram sends updates to the Worker endpoint via HTTPS. The Worker processes messages or menu callbacks and sends responses through the Telegram Bot API. The webhook secret verifies incoming updates.
+## Technologies Used
 
-## Getting started
+- JavaScript (ES Modules)
+- Telegram Bot API
+- Cloudflare Workers
+- Webhooks
+- GitHub
+- JSON data structures
+- Optional Cloudflare Workers AI
 
-1. Create a bot with [BotFather](https://t.me/BotFather) and securely save its token.
-2. Create a Worker in the [Cloudflare dashboard](https://dash.cloudflare.com/).
-3. Use the code in `worker.js` as the Worker script and deploy.
-4. In the Worker's Settings → Variables and Secrets, add these as **Secret** bindings:
-   - `BOT_TOKEN` — the BotFather token.
-   - `WEBHOOK_SECRET` — a unique random secret, at least 32 characters using letters, numbers, underscores or hyphens.
-5. Deploy the updated configuration.
-6. Open the Worker's public URL, enter your webhook secret in the setup form and connect the bot.
-7. Send `/start` in Telegram.
+## Bot Commands
 
-Never put either secret in the repository, source code, screenshots or public messages.
+| Command | Description |
+|---|---|
+| `/start` | Open the main menu |
+| `/vocab` | Explore vocabulary |
+| `/quiz` | Start a vocabulary quiz |
+| `/speaking` | Practise IELTS Speaking |
+| `/writing` | Practise IELTS Writing |
+| `/search` | Search vocabulary |
+| `/word 600` | Find a word by its rank |
 
-## Bot commands
+## Architecture
 
-| Command | Purpose |
-| --- | --- |
-| /start | Main menu |
-| /vocab | Vocabulary topics |
-| /quiz | Ten-question test |
-| /speaking | Speaking practice |
-| /writing | Writing practice |
+Telegram → Webhook → Cloudflare Workers → Bot Logic → Telegram Bot API
+
+The application uses a serverless architecture and processes incoming Telegram messages without requiring a continuously running local computer.
+
+## Installation and Deployment
+
+1. Create a Telegram bot using [BotFather](https://t.me/BotFather).
+2. Create a Cloudflare Worker.
+3. Upload the JavaScript source code.
+4. Configure the required secrets.
+5. Deploy the Worker.
+6. Open the Worker's URL and connect the Telegram webhook.
+7. Send `/start` to the Telegram bot.
+
+## Environment Variables
+
+| Variable | Description |
+|---|---|
+| `BOT_TOKEN` | Telegram Bot API token |
+| `WEBHOOK_SECRET` | Secret used to verify webhook requests |
+
+Never expose these values in public repositories.
+
+The optional `AI` binding enables additional vocabulary explanations. Basic vocabulary learning and meaning-based quizzes do not require AI.
+
+## Current Version — 3.0
+
+- Expanded the vocabulary database from 40 to 3,000 entries.
+- Added Uzbek translations directly to the bot.
+- Redesigned navigation for all three vocabulary tiers.
+- Introduced 25-word vocabulary groups.
+- Replaced spelling quizzes with meaning-based quizzes.
+- Improved vocabulary search and navigation.
+- Improved callback handling to reduce duplicate messages.
 
 ## Limitations
 
-This version uses a fixed vocabulary bank and does not store long-term user progress or grade Speaking and Writing with an IELTS band score. Hosting is subject to Cloudflare's free-plan limits.
+- Some words have multiple meanings depending on context.
+- 19 unclear or incomplete source entries are excluded from meaning-based quizzes.
+- Long-term learning progress is not stored in a database.
+- Speaking and Writing answers do not receive automated IELTS band scores.
 
-## Project context
+## Future Improvements
 
-A practical learning project. Developed with AI assistance; deployed and tested on Telegram by the project owner. The source code demonstrates a serverless webhook architecture, quiz logic and safe configuration of secrets.
+- Personal learning statistics.
+- Spaced repetition system.
+- Daily vocabulary reminders.
+- Progress tracking.
+- Grammar exercises.
+- AI-powered Speaking and Writing feedback.
 
-## Documentation
+## Project Purpose
 
-- [Telegram Bot API](https://core.telegram.org/bots/api)
-- [Cloudflare Workers documentation](https://developers.cloudflare.com/workers/)
+This project was created to make IELTS vocabulary learning more accessible and interactive, while developing practical skills in JavaScript, API integration, serverless architecture and cloud deployment.
+
+Developed with AI assistance and deployed by the project owner.
+
+## Author
+
+**Akmal**
+
+GitHub: [@Ak-creator7](https://github.com/Ak-creator7)
