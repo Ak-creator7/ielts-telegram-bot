@@ -1,0 +1,81 @@
+// IELTS Qadam — Cloudflare Worker. Secrets: BOT_TOKEN and WEBHOOK_SECRET.
+// Vocabulary rows: English | IPA | Russian | Uzbek | definition | Example 1 | Example 2
+const catalog = {
+  education:{title:"Ta’lim",icon:"🎓",data:`
+acquire|/əˈkwaɪə/|приобретать, усваивать|egallamoq, o‘zlashtirmoq|to gain knowledge or a skill|Students acquire new skills through practice.|She acquired a good knowledge of English.
+assess|/əˈses/|оценивать|baholamoq|to judge the quality of something|Teachers assess students’ progress.|We need to assess the results.
+curriculum|/kəˈrɪkjələm/|учебная программа|o‘quv dasturi|the subjects taught in a course|The school revised its curriculum.|Science is part of the curriculum.
+encourage|/ɪnˈkʌrɪdʒ/|поощрять, побуждать|rag‘batlantirmoq|to give someone confidence or support|Parents encourage children to read.|My teacher encouraged me to practise.
+essential|/ɪˈsenʃəl/|необходимый|zarur, muhim|completely necessary|Sleep is essential for learning.|Regular practice is essential.
+improve|/ɪmˈpruːv/|улучшать|yaxshilamoq|to make something better|Reading can improve your vocabulary.|I want to improve my writing.
+independent|/ˌɪndɪˈpendənt/|независимый|mustaqil|able to act without help|Students become more independent.|Independent learning takes time.
+knowledge|/ˈnɒlɪdʒ/|знание|bilim|information and understanding|Books increase our knowledge.|Knowledge helps us solve problems.
+opportunity|/ˌɒpəˈtjuːnəti/|возможность|imkoniyat|a chance to do something|Education creates new opportunities.|I had an opportunity to study abroad.
+require|/rɪˈkwaɪə/|требовать|talab qilmoq|to need something|Learning a language requires patience.|This course requires basic English.`},
+  environment:{title:"Atrof-muhit",icon:"🌿",data:`
+conserve|/kənˈsɜːv/|сберегать|tejamoq, asramoq|to protect something from loss|We should conserve water.|The park conserves natural habitats.
+consume|/kənˈsjuːm/|потреблять|iste’mol qilmoq|to use or eat something|Cars consume fuel.|We consume too much electricity.
+decline|/dɪˈklaɪn/|снижаться|pasaymoq|to become smaller or lower|Bird populations may decline.|Sales declined last year.
+debris|/ˈdebriː/|обломки, мусор|chiqindi, qoldiq|broken pieces left after damage|Workers removed the debris.|Debris covered the road.
+efficient|/ɪˈfɪʃənt/|эффективный|samarali|working well without waste|Efficient buses save energy.|This machine is more efficient.
+impact|/ˈɪmpækt/|воздействие|ta’sir|a strong effect on something|Pollution has a negative impact on health.|The project had a positive impact.
+pollution|/pəˈluːʃən/|загрязнение|ifloslanish|harmful substances in the environment|Air pollution harms health.|Cities must reduce pollution.
+renewable|/rɪˈnjuːəbl/|возобновляемый|qayta tiklanadigan|naturally replaced over time|Solar power is renewable energy.|Renewable resources are important.
+sustainable|/səˈsteɪnəbl/|устойчивый|barqaror|able to continue without serious harm|We need sustainable transport.|The city promotes sustainable development.
+vast|/vɑːst/|огромный|ulkan, keng|very large|Deserts cover vast areas.|The ocean is vast.`},
+  society:{title:"Jamiyat",icon:"🏙️",data:`
+benefit|/ˈbenɪfɪt/|польза, преимущество|foyda, afzallik|a helpful or positive result|Exercise has many benefits.|The change brought a clear benefit.
+community|/kəˈmjuːnəti/|сообщество|hamjamiyat|a group of people sharing a place or interest|The community supports local schools.|Volunteers help their community.
+contribute|/kənˈtrɪbjuːt/|вносить вклад|hissa qo‘shmoq|to give something to help a result|Everyone can contribute to society.|Tourism contributes to the economy.
+diverse|/daɪˈvɜːs/|разнообразный|xilma-xil|including many different kinds|The city has a diverse population.|We studied diverse cultures.
+enable|/ɪˈneɪbl/|позволять|imkon bermoq|to make something possible|Technology enables remote work.|This course enables students to practise.
+equal|/ˈiːkwəl/|равный|teng|the same in amount or status|All children deserve equal opportunities.|Both groups received equal support.
+influence|/ˈɪnfluəns/|влияние, влиять|ta’sir, ta’sir qilmoq|the power to affect something|Friends influence our decisions.|Social media has a strong influence.
+policy|/ˈpɒləsi/|политика, правило|siyosat, qoida|an official plan or set of rules|The government introduced a new policy.|The school has a clear policy.
+seek|/siːk/|искать, стремиться|izlamoq, intilmoq|to try to find or obtain something|Many graduates seek employment.|We seek better solutions.
+significant|/sɪɡˈnɪfɪkənt/|значительный|sezilarli, muhim|large or important enough to notice|There was a significant increase.|Education plays a significant role.`},
+  technology:{title:"Texnologiya",icon:"💻",data:`
+access|/ˈækses/|доступ|foydalanish imkoniyati|the ability to use or reach something|Students need internet access.|The library offers free access.
+accurate|/ˈækjərət/|точный|aniq, to‘g‘ri|correct and without errors|The report provides accurate data.|The results were accurate.
+adapt|/əˈdæpt/|адаптироваться|moslashmoq|to change to suit a new situation|Workers adapt to new technology.|We must adapt to changes.
+automate|/ˈɔːtəmeɪt/|автоматизировать|avtomatlashtirmoq|to make a process work automatically|Companies automate routine tasks.|Software can automate simple calculations.
+develop|/dɪˈveləp/|развивать, разрабатывать|rivojlantirmoq, ishlab chiqmoq|to grow or make something better|Engineers develop new tools.|Students develop digital skills.
+innovation|/ˌɪnəˈveɪʃən/|инновация|innovatsiya, yangilik|a new idea, method or product|Innovation can improve services.|The company encourages innovation.
+maintain|/meɪnˈteɪn/|поддерживать|saqlab turmoq|to keep something in good condition|We maintain our computers regularly.|It is important to maintain quality.
+reliable|/rɪˈlaɪəbl/|надёжный|ishonchli|able to be trusted|We need a reliable internet connection.|Choose a reliable source.
+research|/rɪˈsɜːtʃ/|исследование|tadqiqot|careful study to discover facts|Scientists conduct research.|The research produced useful results.
+virtual|/ˈvɜːtʃuəl/|виртуальный|virtual|existing through computer technology|We attended a virtual meeting.|Virtual classrooms are convenient.`}
+};
+const words=Object.entries(catalog).flatMap(([category,c])=>c.data.trim().split("\n").map(line=>{const [word,ipa,ru,uz,definition,ex1,ex2]=line.split("|");return {category,word,ipa,ru,uz,definition,ex1,ex2}}));
+const speaking=[
+["Education","Do you prefer studying alone or with others? Why?","Describe a teacher who helped you. Say who they are, what they taught you, how they helped and why you remember them.","How can technology improve education?"],
+["Environment","How do you help the environment in your daily life?","Describe a natural place you have visited. Say where it is, what it looks like, what you did there and why it matters to you.","What should governments do to reduce pollution?"],
+["Technology","What device do you use most often? Why?","Describe a useful app. Say what it is, how you use it, when you first used it and why it is useful.","What are the advantages and disadvantages of automation?"],
+["Society","Do you enjoy helping other people?","Describe a community event. Say where and when it took place, what people did and why you remember it.","How can cities create equal opportunities?"]];
+const writing=[
+"Some people believe that schools should focus on practical skills rather than academic subjects. To what extent do you agree or disagree?",
+"Public transport should be improved to reduce pollution. Discuss the advantages and disadvantages of this approach.",
+"Technology has changed the way people communicate. Do the advantages outweigh the disadvantages?",
+"Some people believe that university education should be free for all. Discuss both views and give your own opinion."
+];
+const button=(text,callback_data)=>({text,callback_data});
+const markup=(rows)=>({inline_keyboard:rows});
+const menu=()=>markup([[button("📚 Vocabulary","vocab"),button("🧠 10 ta test","quiz")],[button("🗣️ Speaking","sp:0"),button("✍️ Writing","wr:0")],[button("🔎 So‘z qidirish","search")]]);
+const mainText="👋 IELTS Qadam botiga xush kelibsiz!\n\nIngliz tilingizni rivojlantiring: 40 ta IELTS lug‘ati, tarjimalar, 10 savolli test, Speaking va Writing mashqlari.\n\nBo‘limni tanlang.";
+const back=()=>[button("🏠 Asosiy menyu","menu")];
+const wordText=w=>`📖 ${w.word.toUpperCase()}\n🔊 IPA: ${w.ipa}\n🇺🇿 O‘zbekcha: ${w.uz}\n🇷🇺 Ruscha: ${w.ru}\n\nDefinition: ${w.definition}\n\nExamples:\n1. ${w.ex1}\n2. ${w.ex2}\n\nTalaffuzni tinglash: https://youglish.com/pronounce/${encodeURIComponent(w.word)}/english`;
+function wordPage(i){const w=words[i]; const ids=words.map((x,j)=>x.category===w.category?j:-1).filter(j=>j>=0); const pos=ids.indexOf(i);return {text:`${catalog[w.category].icon} ${catalog[w.category].title} · ${pos+1}/${ids.length}\n\n${wordText(w)}`,kb:markup([[button("Oldingi","word:"+ids[(pos+ids.length-1)%ids.length]),button("Keyingi","word:"+ids[(pos+1)%ids.length])],[button("📚 Mavzular","vocab"),...back()]])};}
+function shuffle(items,seed){let a=[...items];let x=seed>>>0;for(let i=a.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function question(seed,n){const ids=shuffle(words.map((_,i)=>i),seed);const id=ids[n];const opts=shuffle([id,...ids.filter(i=>i!==id).slice(0,3)],(seed+n*1337)>>>0);return {id,opts};}
+function quizPage(seed,n,score,prior=""){if(n>=10)return {text:`${prior}🏁 Test tugadi!\n\nNatija: ${score}/10 (${score*10}%)\n${score>=8?"Ajoyib natija!":score>=5?"Yaxshi! Takrorlashni davom ettiring.":"Lug‘atlarni yana bir marta o‘rganing."}`,kb:markup([[button("🔁 Yangi test","quiz")],back()])};const {id,opts}=question(seed,n);return {text:`${prior}🧠 Savol ${n+1}/10 · ${score} to‘g‘ri\n\n“${words[id].word}” so‘zining o‘zbekcha tarjimasi qaysi?`,kb:markup([...opts.map(i=>[button(words[i].uz,`q:${seed}:${n}:${score}:${i}`)]),back()])};}
+function speakingPage(i){let s=speaking[i];return {text:`🗣️ IELTS Speaking · ${s[0]}\n\nPART 1\n${s[1]}\n\nPART 2\n${s[2]}\n1 daqiqa tayyorlaning, 1–2 daqiqa gapiring.\n\nPART 3\n${s[3]}\n\nMaslahat: fikringizni sabab va misol bilan rivojlantiring.`,kb:markup([[button("Keyingi mavzu","sp:"+((i+1)%speaking.length))],back()])};}
+function writingPage(i){return {text:`✍️ IELTS Writing Task 2\n\n${writing[i]}\n\nMashq: 40 daqiqada kamida 250 so‘z yozing.\n\nReja:\n1. Introduction — mavzu va pozitsiya\n2. Body 1 — asosiy fikr va misol\n3. Body 2 — ikkinchi fikr va misol\n4. Conclusion — xulosa\n\nBu bot yozuvga band score bermaydi.`,kb:markup([[button("Keyingi mavzu","wr:"+((i+1)%writing.length))],back()])};}
+async function telegram(env,method,data){const res=await fetch("https://api.telegram.org/bot"+env.BOT_TOKEN+"/"+method,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await res.json();if(!res.ok||!j.ok)throw Error("Telegram API request failed: "+method);return j.result;}
+async function send(env,chat,p,messageId){const data={chat_id:chat,text:p.text,reply_markup:p.kb||menu(),link_preview_options:{is_disabled:true}};if(messageId){try{return await telegram(env,"editMessageText",{...data,message_id:messageId})}catch{ /* send new answer if prior message cannot be edited */ }}return telegram(env,"sendMessage",data);}
+function getPage(action){if(action==="menu") return {text:mainText,kb:menu()};if(action==="search")return {text:"🔎 40 ta lug‘at ichidan izlash uchun inglizcha so‘z yozing.\nMasalan: opportunity\n\nSo‘zni yuboring.",kb:markup([back()])};if(action==="vocab")return {text:"📚 Vocabulary\n\nHar bir mavzuda 10 ta so‘z va ikki misol bor. Mavzuni tanlang:",kb:markup([...Object.entries(catalog).map(([k,c])=>[button(c.icon+" "+c.title,"word:"+words.findIndex(w=>w.category===k))]),back()])};if(action==="quiz"){const seed=crypto.getRandomValues(new Uint32Array(1))[0];return quizPage(seed,0,0);}let parts=action.split(":");let i=Number(parts[1]);if(parts[0]==="word"&&Number.isInteger(i)&&words[i])return wordPage(i);if(parts[0]==="sp"&&Number.isInteger(i)&&speaking[i])return speakingPage(i);if(parts[0]==="wr"&&Number.isInteger(i)&&writing[i])return writingPage(i);if(parts[0]==="q"&&parts.length===5){const [seed,n,score,selected]=parts.slice(1).map(Number);if([seed,n,score,selected].every(Number.isInteger)&&seed>=0&&seed<=4294967295&&n>=0&&n<10&&score>=0&&score<=n){const {id,opts}=question(seed,n);if(opts.includes(selected)){const correct=selected===id;return quizPage(seed,n+1,score+Number(correct),correct?"✅ To‘g‘ri!\n\n":`❌ Noto‘g‘ri. To‘g‘ri javob: ${words[id].uz}\n\n`);}}}return {text:mainText,kb:menu()};}
+async function update(env,u){if(u.callback_query){const c=u.callback_query;if(!c.message)return;await telegram(env,"answerCallbackQuery",{callback_query_id:c.id});return send(env,c.message.chat.id,getPage(c.data||"menu"),c.message.message_id);}
+const m=u.message;if(!m||!m.chat||typeof m.text!=="string")return;const input=m.text.trim();const command=input.split(/\s/)[0].split("@")[0].toLowerCase();const routes={"/start":"menu","/menu":"menu","/vocab":"vocab","/quiz":"quiz","/speaking":"sp:0","/writing":"wr:0","/search":"search"};if(routes[command])return send(env,m.chat.id,getPage(routes[command]));let idx=words.findIndex(w=>w.word===input.toLowerCase());if(idx>=0)return send(env,m.chat.id,wordPage(idx));return send(env,m.chat.id,{text:"Bu so‘z hozirgi 40 ta lug‘atda topilmadi. Menyudan Vocabulary bo‘limini tanlang yoki boshqa inglizcha so‘z yozing.",kb:menu()});}
+const setupHtml=`<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IELTS Qadam — sozlash</title><style>body{font:16px/1.6 system-ui;max-width:500px;margin:40px auto;padding:20px;background:#f4f8f6;color:#17372c}form{padding:20px;background:white;border-radius:12px}input,button{box-sizing:border-box;width:100%;padding:12px;font:inherit;margin:8px 0;border:1px solid #99b8a9;border-radius:7px}button{background:#11785a;color:white;font-weight:bold}small{color:#566}</style><h1>IELTS Qadam</h1><p>Telegram webhook’ni bir marta ulang.</p><form method="post" action="/setup"><label>WEBHOOK_SECRET<input type="password" name="secret" required autocomplete="off"></label><button>Botni ulash</button><small>BOT_TOKEN ni bu yerga kiritmang.</small></form></html>`;
+export default {async fetch(request,env,ctx){const url=new URL(request.url);const ok=new Response("OK");const secret=env.WEBHOOK_SECRET;const configured=env.BOT_TOKEN&&typeof secret==="string"&&/^[A-Za-z0-9_-]{16,256}$/.test(secret);if(request.method==="GET"&&url.pathname==="/")return new Response(setupHtml,{headers:{"content-type":"text/html;charset=utf-8","cache-control":"no-store"}});
+if(request.method==="POST"&&url.pathname==="/setup"){if(!configured)return new Response("Avval BOT_TOKEN va WEBHOOK_SECRET (16–256 harf/raqam/_/-) maxfiy o‘zgaruvchilarini sozlang.",{status:503});let form;try{form=await request.formData()}catch{return new Response("Bad request",{status:400})}if(form.get("secret")!==secret)return new Response("Noto‘g‘ri maxfiy kalit.",{status:403});try{await telegram(env,"setWebhook",{url:url.origin+"/webhook",secret_token:secret,allowed_updates:["message","callback_query"]});await telegram(env,"setMyCommands",{commands:[{command:"start",description:"Asosiy menyu"},{command:"vocab",description:"IELTS lug‘atlari"},{command:"quiz",description:"10 savolli test"},{command:"speaking",description:"Speaking mashqlari"},{command:"writing",description:"Writing mashqlari"}]});return new Response("Bot muvaffaqiyatli ulandi! Telegram botingizga /start yuboring.",{headers:{"content-type":"text/plain;charset=utf-8","cache-control":"no-store"}});}catch{return new Response("Telegramga ulanish amalga oshmadi. BOT_TOKEN ni tekshiring.",{status:502});}}
+if(request.method==="POST"&&url.pathname==="/webhook"){if(!configured||request.headers.get("X-Telegram-Bot-Api-Secret-Token")!==secret)return new Response("Forbidden",{status:403});let u;try{u=await request.json()}catch{return new Response("Bad JSON",{status:400})}ctx.waitUntil(update(env,u).catch(()=>console.error("Bot update processing failed")));return ok;}return new Response("Not found",{status:404});}};
